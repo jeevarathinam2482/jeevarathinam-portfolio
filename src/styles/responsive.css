@@ -1,0 +1,930 @@
+/* ==========================================================================
+   Responsive rules — desktop-first refinements as the viewport narrows
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Wide screens — large desktop polish
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 1500px) {
+  :root {
+    --container: 1280px;
+  }
+
+  .hero__inner {
+    width: min(100% - 2 * var(--gutter), 1400px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Compact desktop / small laptop
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .nav__links {
+    gap: 1.05rem;
+  }
+
+  .nav__links a {
+    font-size: 0.66rem;
+    letter-spacing: 0.13em;
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+
+  .hero__ship-wrap {
+    width: clamp(320px, 38vw, 480px);
+  }
+
+  .stop h3 {
+    font-size: 1.24rem;
+  }
+
+  .service h4 {
+    font-size: 1.24rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet landscape — collapse primary nav to overlay menu
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 980px) {
+  :root {
+    --nav-h: 74px;
+  }
+
+  .nav__links {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: inline-grid;
+  }
+
+  /* Hero becomes a single column with copy above the ship scene */
+  .hero {
+    padding-top: calc(var(--nav-h) + 1.25rem);
+    padding-bottom: var(--sea-h);
+    min-height: 0;
+  }
+
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    flex: none;
+    width: min(100% - 2 * var(--gutter), 720px);
+  }
+
+  .hero__copy {
+    max-width: 640px;
+    padding-block: 0.5rem 0;
+  }
+
+  .hero__title {
+    font-size: clamp(3rem, 8.4vw, 4.5rem);
+  }
+
+  .hero__lede {
+    max-width: 38rem;
+  }
+
+  .hero__scene {
+    min-height: clamp(330px, 52vw, 470px);
+    margin-top: 0.25rem;
+  }
+
+  .hero__ship-wrap {
+    left: 50%;
+    right: auto;
+    bottom: calc(var(--sea-h) * -0.42);
+    width: clamp(290px, 46vw, 430px);
+    transform: translate3d(-50%, calc(var(--parallax, 0px) * 0.07), 0);
+  }
+
+  .hero__ring {
+    top: 46%;
+    left: 50%;
+    width: clamp(260px, 44vw, 420px);
+  }
+
+  .hero__seal {
+    top: 44px;
+    left: 0;
+  }
+
+  .hero__note {
+    top: 4%;
+    left: 0;
+  }
+
+  .hero__rose {
+    top: -8%;
+    right: -18%;
+    width: min(96vw, 720px);
+  }
+
+  /* About stacks */
+  .about__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(3rem, 7vw, 4.25rem);
+  }
+
+  .about__visual {
+    width: min(86%, 430px);
+    margin-top: 1rem;
+  }
+
+  .about__content {
+    max-width: 640px;
+  }
+
+  /* Skills */
+  .skills__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .skill-card,
+  .skill-card--wide {
+    grid-column: auto;
+  }
+
+  .skill-card--tablet-wide {
+    grid-column: 1 / -1;
+  }
+
+  .skill-card--wide {
+    grid-column: 1 / -1;
+  }
+
+  .skill-card--wide .skill-card__list,
+  .skill-card--tablet-wide .skill-card__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.75rem;
+  }
+
+  .skill-card--wide .skill-card__list li:nth-child(2),
+  .skill-card--wide .skill-card__list li:nth-child(3),
+  .skill-card--tablet-wide .skill-card__list li:nth-child(2),
+  .skill-card--tablet-wide .skill-card__list li:nth-child(3) {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  /* Ravtrix panel stacks */
+  .ravtrix-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.4rem;
+  }
+
+  .ravtrix-panel__claim {
+    font-size: clamp(2.1rem, 5.4vw, 3rem);
+  }
+
+  .ravtrix-panel__mock {
+    width: min(100%, 540px);
+    margin-inline: auto;
+  }
+
+  .nandui-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.9rem;
+  }
+
+  .services__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Projects stack — image always above the description */
+  .project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.9rem;
+  }
+
+  .project--reverse .project__visual,
+  .project--reverse .project__body {
+    order: 0;
+  }
+
+  .project__body {
+    max-width: 640px;
+  }
+
+  .project__desc {
+    max-width: 60ch;
+  }
+
+  /* Education stacks */
+  .education__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.75rem, 6vw, 4rem);
+  }
+
+  .education__map {
+    width: min(84%, 400px);
+    order: 2;
+  }
+
+  .education__content {
+    order: 1;
+  }
+
+  /* Roadmap becomes a vertical dotted route */
+  .roadmap__stops {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.7rem;
+  }
+
+  .roadmap__stops::before {
+    top: 12px;
+    bottom: 12px;
+    left: 14px;
+    right: auto;
+    border-top: 0;
+    border-left: 2px dashed rgba(164, 116, 48, 0.62);
+  }
+
+  .stop {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 0.9rem;
+    padding: 0 0 0 3.3rem;
+  }
+
+  .stop__dot {
+    left: 0;
+  }
+
+  .stop__num {
+    grid-column: 1;
+    align-self: center;
+    margin-top: -1.1rem;
+  }
+
+  .stop h3 {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .stop p,
+  .stop__tag {
+    grid-column: 2;
+  }
+
+  .stop p {
+    margin-top: 0.4rem;
+  }
+
+  .stop__tag {
+    justify-self: start;
+    margin-top: 0.7rem;
+  }
+
+  /* Contact stacks */
+  .contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 3.75rem);
+  }
+
+  .contact__intro {
+    max-width: 640px;
+  }
+
+  .contact__panel {
+    width: min(100%, 660px);
+  }
+
+  /* Footer */
+  .footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .footer__brand p {
+    max-width: 52ch;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Tablet portrait / large phone
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 760px) {
+  :root {
+    --gutter: clamp(1.15rem, 5vw, 2rem);
+    --section-y: clamp(4.25rem, 11vw, 6rem);
+  }
+
+  body {
+    font-size: 1rem;
+  }
+
+  .brand__text strong {
+    font-size: 1.45rem;
+  }
+
+  .brand__text small {
+    font-size: 0.52rem;
+  }
+
+  .section-head__title {
+    font-size: clamp(2.35rem, 9vw, 3.3rem);
+  }
+
+  .section-head {
+    margin-bottom: clamp(2rem, 6vw, 2.75rem);
+  }
+
+  .hero__eyebrow {
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+    gap: 0.15rem 0.45rem;
+  }
+
+  .hero__title {
+    font-size: clamp(2.65rem, 10.6vw, 3.6rem);
+  }
+
+  .hero__actions {
+    gap: 0.8rem 0.85rem;
+  }
+
+  .hero__facts {
+    gap: 0.95rem 1.6rem;
+    margin-top: 1.9rem;
+  }
+
+  .hero__facts strong {
+    font-size: 1.08rem;
+  }
+
+  .hero__scene {
+    min-height: clamp(290px, 66vw, 400px);
+  }
+
+  .hero__ship-wrap {
+    bottom: calc(var(--sea-h) * -0.36);
+    width: clamp(260px, 62vw, 380px);
+  }
+
+  .hero__seal {
+    top: 38px;
+    gap: 0.45rem;
+  }
+
+  .hero__seal-rose {
+    width: 54px;
+    height: 54px;
+  }
+
+  .hero__seal span {
+    font-size: 0.5rem;
+  }
+
+  .hero__seal strong {
+    font-size: 1.14rem;
+  }
+
+  .hero__note {
+    top: 0;
+    font-size: 0.52rem;
+  }
+
+  .hero__ring {
+    width: clamp(230px, 58vw, 340px);
+  }
+
+  .about__visual {
+    width: min(88%, 390px);
+  }
+
+  .about__seal {
+    right: -0.25rem;
+    width: 100px;
+    height: 100px;
+    font-size: 0.52rem;
+  }
+
+  .about__seal-rose {
+    width: 38px;
+    height: 38px;
+  }
+
+  .portrait__tag {
+    font-size: 0.56rem;
+    letter-spacing: 0.13em;
+  }
+
+  .about__facts {
+    gap: 1.1rem 1.5rem;
+  }
+
+  .skills__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill-card--wide .skill-card__list,
+  .skill-card--tablet-wide .skill-card__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.4rem;
+  }
+
+  .skill-card--wide .skill-card__list li:nth-child(3),
+  .skill-card--tablet-wide .skill-card__list li:nth-child(3) {
+    border-top: 1px dashed rgba(33, 28, 22, 0.16);
+    padding-top: 0.56rem;
+  }
+
+  .ravtrix-panel {
+    padding: clamp(1.4rem, 5vw, 2.2rem);
+    border-radius: 20px;
+  }
+
+  .ravtrix-logo__text strong {
+    font-size: 1.12rem;
+    letter-spacing: 0.22em;
+  }
+
+  .ravtrix-panel__desc {
+    font-size: 0.93rem;
+  }
+
+  .mock__hero {
+    padding: 1rem;
+  }
+
+  .mock__hero h4 {
+    font-size: 1.5rem;
+  }
+
+  .mock__strip {
+    font-size: 0.45rem;
+  }
+
+  .nandui-card {
+    padding: 1.35rem;
+  }
+
+  .service {
+    gap: 0.8rem;
+    padding: 1.15rem 0.25rem;
+  }
+
+  .service:hover {
+    padding-inline: 0.5rem;
+  }
+
+  .service h4 {
+    font-size: 1.2rem;
+  }
+
+  .projects__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .projects__chest {
+    width: 92px;
+    align-self: flex-end;
+    margin-top: -2.6rem;
+  }
+
+  .projects__map {
+    width: 86vw;
+    right: -24%;
+    top: 0.5rem;
+  }
+
+  .project__frame {
+    padding: 9px;
+    border-radius: 13px;
+  }
+
+  .project__plaque {
+    top: -12px;
+    left: 14px;
+    font-size: 0.52rem;
+  }
+
+  .project__features {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project__source {
+    font-size: 0.58rem;
+    letter-spacing: 0.06em;
+    align-items: flex-start;
+  }
+
+  .project__source svg {
+    margin-top: 0.15rem;
+  }
+
+  .project__hint {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    bottom: 0.95rem;
+    font-size: 0.55rem;
+    padding: 0.46rem 0.75rem;
+  }
+
+  .edu-card__grid {
+    gap: 1rem 1.25rem;
+  }
+
+  .roadmap__chart {
+    border-radius: 14px;
+    padding-block: 2rem 2.1rem;
+  }
+
+  .roadmap__rose {
+    width: 210px;
+    height: 210px;
+    top: -64px;
+    right: -64px;
+  }
+
+  .contact__lighthouse {
+    gap: 1rem;
+  }
+
+  .lighthouse {
+    width: 124px;
+  }
+
+  .contact__paper {
+    border-radius: 12px;
+  }
+
+  .contact__clip {
+    top: -32px;
+    right: -8px;
+    width: 98px;
+  }
+
+  .contact__paper-head h3 {
+    font-size: 1.75rem;
+  }
+
+  .footer__cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .footer__inner {
+    padding-top: 3rem;
+  }
+
+  .lightbox__bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+  }
+
+  .lightbox__media img {
+    max-height: 60svh;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Small phones
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 520px) {
+  :root {
+    --sea-h: clamp(140px, 24vw, 190px);
+  }
+
+  .brand {
+    gap: 0.5rem;
+  }
+
+  .brand__mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand__mark svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .brand__text strong {
+    font-size: 1.32rem;
+  }
+
+  .brand__text small {
+    display: none;
+  }
+
+  .nav__actions {
+    gap: 0.45rem;
+  }
+
+  .icon-btn,
+  .nav__toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero {
+    padding-top: calc(var(--nav-h) + 0.85rem);
+  }
+
+  .hero__inner {
+    width: min(100% - 2 * 1.15rem, 720px);
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 11.4vw, 3.15rem);
+    margin-bottom: 1.15rem;
+  }
+
+  .hero__lede {
+    font-size: 0.97rem;
+  }
+
+  .hero__actions {
+    margin-top: 1.5rem;
+  }
+
+  .hero__actions .btn {
+    padding: 0.9rem 1.18rem;
+    font-size: 0.68rem;
+  }
+
+  .hero__connect {
+    margin-left: 0;
+    font-size: 0.7rem;
+  }
+
+  .hero__facts {
+    gap: 0.85rem 1.35rem;
+    margin-top: 1.65rem;
+    padding-top: 1rem;
+  }
+
+  .hero__facts span {
+    font-size: 0.5rem;
+  }
+
+  .hero__facts strong {
+    font-size: 1rem;
+  }
+
+  .hero__scene {
+    min-height: clamp(270px, 76vw, 340px);
+    margin-top: 1.1rem;
+  }
+
+  .hero__ship-wrap {
+    width: clamp(240px, 70vw, 330px);
+  }
+
+  .hero__seal {
+    top: 34px;
+  }
+
+  .hero__seal span {
+    display: none;
+  }
+
+  .hero__note {
+    top: 2%;
+  }
+
+  .hero__scroll {
+    bottom: 0.7rem;
+    font-size: 0.54rem;
+  }
+
+  .about__visual {
+    width: 84%;
+  }
+
+  .about__seal {
+    top: -1rem;
+    right: -0.35rem;
+    transform: rotate(8deg) scale(0.9);
+  }
+
+  .about__facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .about__facts > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .skill-card {
+    padding: 1.35rem 1.15rem 1.25rem 1.35rem;
+  }
+
+  .skill-card--wide .skill-card__list,
+  .skill-card--tablet-wide .skill-card__list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .skill-card--wide .skill-card__list li:nth-child(3),
+  .skill-card--tablet-wide .skill-card__list li:nth-child(3) {
+    border-top: 1px dashed rgba(33, 28, 22, 0.16);
+    padding-top: 0.56rem;
+  }
+
+  .client-tags li {
+    font-size: 0.66rem;
+    padding: 0.36rem 0.62rem;
+  }
+
+  .mock__site {
+    padding: 0.8rem 0.8rem 0.95rem;
+  }
+
+  .mock__nav span {
+    display: none;
+  }
+
+  .mock__hero {
+    grid-template-columns: minmax(0, 1fr) 0.68fr;
+    padding: 0.9rem;
+  }
+
+  .mock__hero h4 {
+    font-size: 1.28rem;
+  }
+
+  .mock__strip span:nth-child(4) {
+    display: none;
+  }
+
+  .nandui-card__actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .nandui-card__caption {
+    left: 0.5rem;
+    bottom: 0.5rem;
+    font-size: 0.52rem;
+    padding: 0.3rem 0.5rem;
+  }
+
+  .projects__chest {
+    width: 76px;
+    margin-top: -2.2rem;
+  }
+
+  .project__title {
+    font-size: clamp(2rem, 9.4vw, 2.5rem);
+  }
+
+  .project__links {
+    gap: 0.55rem;
+  }
+
+  .project__links .btn {
+    padding: 0.72rem 0.95rem;
+    font-size: 0.6rem;
+  }
+
+  .education__map {
+    width: 88%;
+  }
+
+  .map-pin {
+    gap: 0.35rem;
+  }
+
+  .map-pin__label {
+    padding: 0.32rem 0.48rem;
+  }
+
+  .map-pin__label strong {
+    font-size: 0.9rem;
+  }
+
+  .map-pin__label small {
+    display: none;
+  }
+
+  .edu-card__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stop {
+    padding-left: 2.9rem;
+  }
+
+  .stop h3 {
+    font-size: 1.24rem;
+  }
+
+  .contact__links strong {
+    font-size: 1.04rem;
+  }
+
+  .contact__lighthouse {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .lighthouse {
+    width: 112px;
+    margin-left: -1rem;
+  }
+
+  .contact__place {
+    padding-bottom: 0;
+  }
+
+  .contact__paper {
+    padding: 1.35rem 1.15rem 1.4rem;
+  }
+
+  .contact__clip {
+    top: -28px;
+    right: -4px;
+    width: 84px;
+  }
+
+  .contact__paper::before {
+    inset: 6px;
+  }
+
+  .contact__paper-head h3 {
+    font-size: 1.6rem;
+  }
+
+  .contact-form__btn {
+    width: 100%;
+  }
+
+  .footer__cols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+  }
+
+  .lightbox {
+    width: 96vw;
+    border-radius: 12px;
+  }
+
+  .lightbox__bar {
+    padding: 1rem 1rem 1.2rem;
+  }
+
+  .lightbox__media {
+    padding: 0.4rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Short viewports — keep the hero comfortable on landscape phones
+   -------------------------------------------------------------------------- */
+
+@media (max-height: 620px) and (min-width: 981px) {
+  :root {
+    --sea-h: 170px;
+  }
+
+  .hero__title {
+    font-size: clamp(2.8rem, 4.6vw, 4rem);
+  }
+
+  .hero__facts {
+    margin-top: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Hover-capable devices only — avoid sticky hover states on touch
+   -------------------------------------------------------------------------- */
+
+@media (hover: none) {
+  .skill-card:hover,
+  .project:hover .project__frame,
+  .ravtrix-panel:hover .mock,
+  .about__visual:hover .portrait,
+  .education__map:hover .map-frame {
+    transform: none;
+  }
+
+  .skill-card:hover .skill-card__icon {
+    transform: none;
+    background: rgba(255, 255, 255, 0.38);
+  }
+}

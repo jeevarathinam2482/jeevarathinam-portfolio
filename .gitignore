@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Environment variables — never commit real secrets
+.env
+.env.*
+!.env.example
+
+# Local tooling and logs
+.vercel
+*.local
+*.log
+
+# Working reference sheets
+_ref/
+
+# OS files
+.DS_Store
+Thumbs.db
